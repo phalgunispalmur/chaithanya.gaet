@@ -1,194 +1,219 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Calendar, ArrowRight } from "lucide-react";
+import { getPublishedNewsArticles, NewsArticle } from "@/services/newsService";
+import { ArticleDetailModal } from "@/components/news/ArticleDetailModal";
 import { cn } from "@/lib/utils";
-
-const articles = [
-  {
-    id: 1,
-    title: "CGAE Trust Conducts Free Health Camp in Devalapura",
-    date: "December 15, 2024",
-    category: "Health",
-    summary: "Over 200 villagers benefited from the free medical camp organized in partnership with local healthcare providers. Services included general health checkups, eye examinations, and distribution of medicines.",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Women's Self-Help Group Federation Launched",
-    date: "November 28, 2024",
-    category: "Women Empowerment",
-    summary: "A new federation of 15 women's self-help groups was inaugurated, enabling better access to credit facilities and collective marketing of products.",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Annual Tree Plantation Drive 2024",
-    date: "October 10, 2024",
-    category: "Environment",
-    summary: "1000+ saplings planted across 5 villages as part of our annual environmental conservation initiative. Students and community members participated enthusiastically.",
-    featured: false,
-  },
-  {
-    id: 4,
-    title: "Vocational Training Graduation Ceremony",
-    date: "September 22, 2024",
-    category: "Education",
-    summary: "25 youth successfully completed tailoring and computer skills training. Certificates were distributed by the local MLA in a ceremony held at the community hall.",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "Child Rights Awareness Workshop in Schools",
-    date: "August 15, 2024",
-    category: "Child Welfare",
-    summary: "Interactive workshops conducted in 10 government schools to educate children about their rights and protection mechanisms available to them.",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "Blood Donation Camp Organized",
-    date: "July 20, 2024",
-    category: "Health",
-    summary: "In collaboration with District Hospital Hosapete, a blood donation camp was organized where 75 units of blood were collected from volunteers.",
-    featured: false,
-  },
-  {
-    id: 7,
-    title: "Financial Literacy Program for Rural Women",
-    date: "June 5, 2024",
-    category: "Women Empowerment",
-    summary: "A comprehensive financial literacy program covering banking, savings, and government schemes was conducted for women across 8 villages.",
-    featured: false,
-  },
-  {
-    id: 8,
-    title: "Legal Aid Camp at Village Panchayat",
-    date: "May 12, 2024",
-    category: "Legal Awareness",
-    summary: "Free legal consultation provided to villagers on issues related to land disputes, domestic matters, and accessing government schemes.",
-    featured: false,
-  },
-];
-
-const categories = ["All", "Health", "Women Empowerment", "Education", "Environment", "Child Welfare", "Legal Awareness"];
 
 const News = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [articles, setArticles] = useState<NewsArticle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    const loadArticles = async () => {
+      try {
+        const data = await getPublishedNewsArticles();
+        setArticles(data);
+      } catch (error) {
+        console.error('Error loading news articles:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadArticles();
+  }, []);
+
+  // Use articles directly
+  const displayArticles = articles;
 
   const filteredArticles = selectedCategory === "All" 
-    ? articles 
-    : articles.filter(article => article.category === selectedCategory);
+    ? displayArticles 
+    : displayArticles.filter(article => article.category === selectedCategory);
 
-  const featuredArticles = articles.filter(a => a.featured);
-  const regularArticles = filteredArticles.filter(a => !a.featured || selectedCategory !== "All");
+  const featuredArticles = filteredArticles.filter(a => a.featured);
+  const regularArticles = filteredArticles.filter(a => !a.featured);
+
+  const openArticle = (article: NewsArticle) => {
+    setSelectedArticle(article);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedArticle(null);
+  };
 
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="section-padding bg-muted/30 pt-32">
-        <div className="container-narrow mx-auto">
+      <section className="relative section-padding bg-gradient-news pt-32 overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-24 left-20 w-60 h-60 bg-gradient-radial-accent rounded-full blur-3xl opacity-65"></div>
+        <div className="absolute bottom-12 right-16 w-84 h-84 bg-gradient-radial-secondary rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute top-1/3 left-1/2 w-44 h-44 bg-gradient-radial-gray rounded-full blur-2xl opacity-60"></div>
+        
+        {/* Additional geometric shapes */}
+        <div className="absolute top-36 right-1/3 w-16 h-16 border border-primary/30 rounded-lg rotate-45"></div>
+        <div className="absolute bottom-28 left-1/3 w-10 h-10 bg-accent/20 rounded-full"></div>
+        
+        <div className="container-narrow mx-auto relative z-10">
           <div className="max-w-3xl">
             <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
-              Updates
+              Latest from Chaithanya
             </span>
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              News & Articles
+              News & Updates
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Stay updated with our latest activities, program updates, and 
-              stories of impact from the field.
+              Stay updated with our latest news, program updates, and community impact stories.
             </p>
           </div>
         </div>
       </section>
 
       {/* Featured Articles */}
-      {selectedCategory === "All" && (
-        <section className="section-padding pb-0">
-          <div className="container-narrow mx-auto">
-            <h2 className="text-xl font-serif font-semibold text-foreground mb-6">
-              Featured Stories
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 mb-12">
-              {featuredArticles.map((article) => (
-                <article 
-                  key={article.id}
-                  className="bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all card-hover"
+      <section className="section-padding pt-8 pb-0">
+        <div className="container-narrow mx-auto">
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            </div>
+          ) : featuredArticles.length > 0 ? (
+            <>
+              <h2 className="text-2xl font-serif font-semibold mb-8">Featured Articles</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                {featuredArticles.map((article) => (
+                  <article 
+                    key={article.id} 
+                    className="group cursor-pointer"
+                    onClick={() => openArticle(article)}
+                  >
+                    <div className="bg-card rounded-xl overflow-hidden border border-border hover:border-primary/30 transition-all duration-300">
+                      {article.imageUrl && (
+                        <div className="aspect-video overflow-hidden">
+                          <img
+                            src={article.imageUrl}
+                            alt={article.title.en}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="bg-primary/10 text-primary px-2 py-1 rounded text-sm font-medium">
+                            {article.category}
+                          </span>
+                          <span className="text-sm text-muted-foreground flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {article.publishedAt.toDate().toLocaleDateString()}
+                          </span>
+                        </div>
+                        <h3 className="text-xl font-serif font-semibold mb-3 group-hover:text-primary transition-colors">
+                          {article.title.en}
+                        </h3>
+                        <p className="text-muted-foreground mb-4 line-clamp-3">
+                          {article.excerpt.en}
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-muted-foreground">By {article.author}</span>
+                          <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Category Filter & All Articles */}
+      <section className="section-padding pt-8">
+        <div className="container-narrow mx-auto">
+          {/* Category Filter */}
+          {displayArticles.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-10">
+              {["All", ...Array.from(new Set(displayArticles.map(a => a.category)))].map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={cn(
+                    "px-4 py-2 rounded-full text-sm font-medium transition-all",
+                    selectedCategory === category
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:bg-muted/80"
+                  )}
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
-                      {article.category}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {article.date}
-                    </span>
+                  {category}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Articles Grid */}
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            </div>
+          ) : regularArticles.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {regularArticles.map((article) => (
+                <article 
+                  key={article.id} 
+                  className="group cursor-pointer"
+                  onClick={() => openArticle(article)}
+                >
+                  <div className="bg-card rounded-xl overflow-hidden border border-border hover:border-primary/30 transition-all duration-300 h-full">
+                    {article.imageUrl && (
+                      <div className="aspect-video overflow-hidden">
+                        <img
+                          src={article.imageUrl}
+                          alt={article.title.en}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    )}
+                    <div className="p-4 flex flex-col h-full">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-medium">
+                          {article.category}
+                        </span>
+                        <span className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {article.publishedAt.toDate().toLocaleDateString()}
+                        </span>
+                      </div>
+                      <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                        {article.title.en}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-3 line-clamp-3 flex-1">
+                        {article.excerpt.en}
+                      </p>
+                      <div className="flex items-center justify-between mt-auto">
+                        <span className="text-xs text-muted-foreground">By {article.author}</span>
+                        <ArrowRight className="w-3 h-3 text-primary group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-serif font-semibold text-foreground mb-3 leading-snug">
-                    {article.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                    {article.summary}
-                  </p>
-                  <button className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:gap-3 transition-all">
-                    Read More
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* Category Filter & All Articles */}
-      <section className="section-padding">
-        <div className="container-narrow mx-auto">
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium transition-all",
-                  selectedCategory === category
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                )}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* Articles Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(selectedCategory === "All" ? regularArticles.filter(a => !a.featured) : regularArticles).map((article) => (
-              <article 
-                key={article.id}
-                className="bg-card rounded-xl p-6 border border-border hover:border-primary/30 transition-all card-hover"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="px-3 py-1 bg-secondary/10 text-secondary text-xs font-medium rounded-full">
-                    {article.category}
-                  </span>
-                </div>
-                <h3 className="text-lg font-serif font-semibold text-foreground mb-2 leading-snug">
-                  {article.title}
-                </h3>
-                <span className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-                  <Calendar className="w-3.5 h-3.5" />
-                  {article.date}
-                </span>
-                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
-                  {article.summary}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          {filteredArticles.length === 0 && (
+          ) : displayArticles.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground mb-4">News articles and updates will be published here as they become available.</p>
+              <p className="text-sm text-muted-foreground">
+                For media inquiries or to feature our work, please contact us at{" "}
+                <a href="mailto:chaithanya.gaet@gmail.com" className="text-primary hover:underline">
+                  chaithanya.gaet@gmail.com
+                </a>
+              </p>
+            </div>
+          ) : (
             <div className="text-center py-12">
               <p className="text-muted-foreground">No articles found in this category.</p>
             </div>
@@ -197,18 +222,29 @@ const News = () => {
       </section>
 
       {/* Note */}
-      <section className="section-padding pt-0">
-        <div className="container-narrow mx-auto">
-          <div className="bg-muted/50 rounded-xl p-6 text-center border border-border">
-            <p className="text-sm text-muted-foreground">
-              For media inquiries or to feature our work, please contact us at{" "}
-              <a href="mailto:cgaetrust@gmail.com" className="text-primary hover:underline">
-                cgaetrust@gmail.com
-              </a>
-            </p>
+      {!loading && articles.length === 0 && (
+        <section className="section-padding pt-0">
+          <div className="container-narrow mx-auto">
+            <div className="bg-muted/50 rounded-xl p-6 text-center border border-border">
+              <p className="text-sm text-muted-foreground">
+                For media inquiries or to feature our work, please contact us at{" "}
+                <a href="mailto:chaithanya.gaet@gmail.com" className="text-primary hover:underline">
+                  chaithanya.gaet@gmail.com
+                </a>
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+      
+      {/* Article Detail Modal */}
+      {selectedArticle && (
+        <ArticleDetailModal
+          article={selectedArticle}
+          isOpen={isModalOpen}
+          onClose={closeModal}
+        />
+      )}
     </Layout>
   );
 };

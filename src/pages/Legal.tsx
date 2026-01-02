@@ -2,40 +2,62 @@ import { Layout } from "@/components/layout/Layout";
 import { Shield, FileCheck, CheckCircle2, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const trustIdentity = {
+  fullName: "Chaithanya Grameena Abhivruddhi Educational Trust (R)",
+  type: "Registered Trust",
+  category: "Charitable/Educational",
+  location: "Devalapura, Hosapete",
+  district: "Vijayanagara",
+  pinCode: "583222"
+};
+
+const csrInfo = {
+  title: "CSR Partnership Ready",
+  description: "Chaithanya is registered under CSR-1 and is eligible to receive Corporate Social Responsibility funds. Our programs align with Schedule VII activities under the Companies Act, 2013.",
+  complianceTitle: "Our Compliance Standards",
+  categories: ["Education", "Women Empowerment", "Rural Development", "Healthcare"]
+};
+
 const certifications = [
   {
-    title: "PAN Number",
-    number: "AADTC4234K",
-    description: "Permanent Account Number issued by Income Tax Department of India",
-    category: "Tax Identity",
+    title: "Trust Registration",
+    number: "HSP-400026-2020-21",
+    description: "Official trust registration number issued by the Registrar of Trusts",
+    category: "Legal Identity",
   },
+  // {
+  //   title: "PAN Number",
+  //   // number: "AADTC1891Q",
+  //   description: "Permanent Account Number issued by Income Tax Department of India",
+  //   category: "Tax Identity",
+  // },
   {
     title: "12A Registration",
-    number: "AADTC4234KF20241",
+    number: "AADTC1891QE2023180",
     description: "Tax exemption certificate under Section 12A of Income Tax Act, 1961",
     category: "Tax Exemption",
   },
   {
     title: "80G Certification",
-    number: "AADTC4234KF2024101",
+    number: "AADTC1891QF20231",
     description: "Donors can claim 50% tax deduction on donations under Section 80G",
     category: "Donor Benefits",
   },
   {
     title: "CSR-1 Registration",
-    number: "CSR00057898",
+    number: "CSR-1 Registered",
     description: "Registered entity eligible for CSR funding under Companies Act, 2013",
     category: "Corporate Partnership",
   },
   {
     title: "DARPAN (NGO-PS)",
-    number: "KA/2024/0361649",
+    number: "BKIV/26//2020/21",
     description: "Listed on NITI Aayog's NGO-DARPAN portal for government partnerships",
     category: "Government Portal",
   },
   {
     title: "LEI Code",
-    number: "984500EABEDFB13ACH34",
+    number: "9845005CF7C98136L083",
     description: "Legal Entity Identifier for global financial transactions",
     category: "Financial Identity",
   },
@@ -51,22 +73,31 @@ const compliancePoints = [
 ];
 
 const Legal = () => {
+  
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="section-padding bg-muted/30 pt-32">
-        <div className="container-narrow mx-auto">
+      <section className="relative section-padding bg-gradient-legal pt-32 overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-10 right-1/4 w-56 h-56 bg-gradient-radial-primary rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute bottom-16 left-1/3 w-72 h-72 bg-gradient-radial-secondary rounded-full blur-3xl opacity-60"></div>
+        <div className="absolute top-1/2 right-10 w-40 h-40 bg-gradient-radial-accent rounded-full blur-2xl opacity-75"></div>
+        <div className="absolute bottom-1/4 right-1/2 w-32 h-32 bg-gradient-radial-gray rounded-full blur-xl opacity-50"></div>
+        
+        {/* Additional geometric shapes */}
+        <div className="absolute top-28 left-20 w-18 h-18 border-2 border-accent/25 rounded-lg rotate-12"></div>
+        <div className="absolute bottom-40 right-1/4 w-14 h-14 bg-primary/20 rounded-full"></div>
+        
+        <div className="container-narrow mx-auto relative z-10">
           <div className="max-w-3xl">
             <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
-              Transparency
+              Transparency & Accountability
             </span>
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
               Legal & Compliance
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              We maintain complete transparency and compliance with all regulatory 
-              requirements. All our certifications and registrations are current 
-              and verifiable.
+              Our commitment to transparency and legal compliance in all our operations and programs.
             </p>
           </div>
         </div>
@@ -93,30 +124,30 @@ const Legal = () => {
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">Full Name</span>
                   <span className="font-medium text-foreground text-right text-sm">
-                    Chaithanya Grameena Abhivruddhi Educational Trust (R)
+                    {trustIdentity.fullName}
                   </span>
                 </div>
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">Type</span>
-                  <span className="font-medium text-foreground">Registered Trust</span>
+                  <span className="font-medium text-foreground">{trustIdentity.type}</span>
                 </div>
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">Category</span>
-                  <span className="font-medium text-foreground">Charitable/Educational</span>
+                  <span className="font-medium text-foreground">{trustIdentity.category}</span>
                 </div>
               </div>
               <div className="space-y-4">
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">Location</span>
-                  <span className="font-medium text-foreground text-right">Devalapura, Hosapete</span>
+                  <span className="font-medium text-foreground text-right">{trustIdentity.location}</span>
                 </div>
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">District</span>
-                  <span className="font-medium text-foreground">Vijayanagara</span>
+                  <span className="font-medium text-foreground">{trustIdentity.district}</span>
                 </div>
                 <div className="flex justify-between py-3 border-b border-border">
                   <span className="text-muted-foreground">PIN Code</span>
-                  <span className="font-medium text-foreground">583222</span>
+                  <span className="font-medium text-foreground">{trustIdentity.pinCode}</span>
                 </div>
               </div>
             </div>
@@ -161,31 +192,22 @@ const Legal = () => {
                   For Corporates
                 </span>
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-4">
-                  CSR Partnership Ready
+                  {csrInfo.title}
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  CGAE Trust is registered under CSR-1 and is eligible to receive 
-                  Corporate Social Responsibility funds. Our programs align with 
-                  Schedule VII activities under the Companies Act, 2013.
+                  {csrInfo.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
-                    Education
-                  </span>
-                  <span className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
-                    Women Empowerment
-                  </span>
-                  <span className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
-                    Rural Development
-                  </span>
-                  <span className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
-                    Healthcare
-                  </span>
+                  {csrInfo.categories.map((category, index) => (
+                    <span key={index} className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
+                      {category}
+                    </span>
+                  ))}
                 </div>
               </div>
               <div className="bg-card rounded-xl p-6 border border-border">
                 <h4 className="font-serif font-semibold text-foreground mb-4">
-                  Our Compliance Standards
+                  {csrInfo.complianceTitle}
                 </h4>
                 <ul className="space-y-3">
                   {compliancePoints.map((point, index) => (

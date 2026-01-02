@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { addBilingualFeedback } from "@/services/bilingualFirestore";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -28,29 +29,53 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. We'll get back to you soon.",
-    });
-    
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
-    setIsSubmitting(false);
+    try {
+      await addBilingualFeedback({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message
+      });
+      
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for reaching out. We'll get back to you soon.",
+      });
+      
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error('Error submitting feedback:', error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="section-padding bg-muted/30 pt-32">
-        <div className="container-narrow mx-auto">
+      <section className="relative section-padding bg-gradient-contact pt-32 overflow-hidden">
+        {/* Decorative elements - positioned to avoid text overlap */}
+        <div className="absolute top-20 right-4 w-72 h-72 bg-gradient-radial-primary rounded-full blur-3xl opacity-80"></div>
+        <div className="absolute bottom-10 left-4 w-96 h-96 bg-gradient-radial-secondary rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-gradient-radial-accent rounded-full blur-3xl opacity-40"></div>
+        
+        {/* Additional geometric shapes - positioned away from text area */}
+        <div className="absolute top-32 right-1/4 w-24 h-24 border-2 border-primary/20 rounded-full animate-pulse"></div>
+        <div className="absolute bottom-24 left-1/4 w-16 h-16 bg-secondary/10 rounded-lg rotate-45"></div>
+        
+        <div className="container-narrow mx-auto relative z-10">
           <div className="max-w-3xl">
             <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
               Get In Touch
@@ -59,8 +84,7 @@ const Contact = () => {
               Contact Us
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Have questions about our programs, interested in partnership opportunities, 
-              or want to support our initiatives? We'd love to hear from you.
+              Have questions about our programs, interested in partnership opportunities, or want to support our initiatives? We'd love to hear from you.
             </p>
           </div>
         </div>
@@ -84,10 +108,10 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Address</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      Devalapura, Hosapete (Taluk),<br />
-                      Vijayanagara District,<br />
-                      Karnataka – 583222, India
+                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                      Devalapura, Hosapete (Taluk),
+Vijayanagara District,
+Karnataka – 583222, India
                     </p>
                   </div>
                 </div>
@@ -116,10 +140,10 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Email</h3>
                     <a 
-                      href="mailto:cgaetrust@gmail.com" 
+                      href="mailto:chaithanya.gaet@gmail.com" 
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
-                      cgaetrust@gmail.com
+                      chaithanya.gaet@gmail.com
                     </a>
                   </div>
                 </div>
@@ -131,9 +155,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Office Hours</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Monday - Saturday<br />
-                      9:00 AM - 6:00 PM IST
+                    <p className="text-sm text-muted-foreground whitespace-pre-line">
+                      Monday - Saturday
+9:00 AM - 6:00 PM IST
                     </p>
                   </div>
                 </div>
@@ -146,8 +170,7 @@ const Contact = () => {
                   For CSR Partners
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  We welcome corporate partnerships. Please mention "CSR Inquiry" 
-                  in your message for priority response.
+                  We welcome corporate partnerships. Please mention "CSR Inquiry" in your message for priority response.
                 </p>
               </div>
             </div>
@@ -172,7 +195,7 @@ const Contact = () => {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="Your full name"
+                        placeholder="Full Name"
                         className="h-12"
                       />
                     </div>
@@ -219,7 +242,7 @@ const Contact = () => {
                         required
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="How can we help?"
+                        placeholder="Subject"
                         className="h-12"
                       />
                     </div>
@@ -235,7 +258,7 @@ const Contact = () => {
                       required
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your inquiry or how you'd like to partner with us..."
+                      placeholder="Message"
                       rows={6}
                       className="resize-none"
                     />
@@ -275,7 +298,7 @@ const Contact = () => {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="CGAE Trust Location - Hosapete, Karnataka"
+              title="Chaithanya Location - Hosapete, Karnataka"
             />
           </div>
         </div>

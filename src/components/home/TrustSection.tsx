@@ -2,14 +2,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Shield, FileCheck, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const certifications = [
-  { label: "12A Certified", description: "Tax Exemption" },
-  { label: "80G Certified", description: "Donor Tax Benefits" },
-  { label: "CSR-1 Registered", description: "Corporate Partnerships" },
-  { label: "DARPAN Listed", description: "NITI Aayog Portal" },
-];
-
 export const TrustSection = () => {
+  const certifications = [
+    { label: "12A Certified", description: "Tax Exemption" },
+    { label: "80G Certified", description: "Donor Tax Benefits" },
+    { label: "CSR-1 Registered", description: "Corporate Partnerships" },
+    { label: "DARPAN Listed", description: "NITI Aayog Portal" },
+  ];
+
   return (
     <section className="section-padding bg-muted/50">
       <div className="container-narrow mx-auto">
@@ -20,20 +20,13 @@ export const TrustSection = () => {
               About The Trust
             </span>
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">
-              Committed to{" "}
-              <span className="text-primary">Transparency</span> &{" "}
-              <span className="text-secondary">Impact</span>
+              Committed to Transparency & Impact
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Chaithanya Grameena Abhivruddhi Educational Trust (R) is a registered 
-              non-profit organization based in Vijayanagara District, Karnataka. 
-              Since our inception, we have been working tirelessly to uplift rural 
-              communities through education, skill development, and welfare programs.
+              Chaithanya Grameena Abhivruddhi Educational Trust (R) is a registered non-profit organization based in Vijayanagara District, Karnataka. Since our inception, we have been working tirelessly to uplift rural communities through education, skill development, and welfare programs.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              We are fully compliant with all government regulations and maintain 
-              complete transparency in our operations, making us a trusted partner 
-              for CSR initiatives and donor contributions.
+              We are fully compliant with all government regulations and maintain complete transparency in our operations, making us a trusted partner for CSR initiatives and donor contributions.
             </p>
 
             <div className="flex flex-wrap gap-4">

@@ -1,89 +1,39 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
-import { X, ChevronLeft, ChevronRight, Award } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { getBilingualGalleryItems, BilingualGalleryItem, getBilingualText } from "@/services/bilingualFirestore";
 import { cn } from "@/lib/utils";
 
-const galleryCategories = [
+const getGalleryCategories = () => [
   { id: "all", label: "All" },
   { id: "events", label: "Events" },
   { id: "programs", label: "Programs" },
   { id: "awards", label: "Awards" },
-];
-
-const galleryItems = [
-  {
-    id: 1,
-    category: "events",
-    title: "Health Camp 2024",
-    description: "Free medical camp conducted at Devalapura village",
-  },
-  {
-    id: 2,
-    category: "programs",
-    title: "Women SHG Meeting",
-    description: "Monthly meeting of women's self-help groups",
-  },
-  {
-    id: 3,
-    category: "events",
-    title: "Tree Plantation Drive",
-    description: "Annual tree plantation with community participation",
-  },
-  {
-    id: 4,
-    category: "awards",
-    title: "Recognition Ceremony",
-    description: "Award received for excellence in rural development",
-  },
-  {
-    id: 5,
-    category: "programs",
-    title: "Vocational Training",
-    description: "Youth learning tailoring skills at our training center",
-  },
-  {
-    id: 6,
-    category: "events",
-    title: "Blood Donation Camp",
-    description: "Successful blood donation drive in Hosapete",
-  },
-  {
-    id: 7,
-    category: "programs",
-    title: "School Support Program",
-    description: "Distribution of educational materials to students",
-  },
-  {
-    id: 8,
-    category: "awards",
-    title: "Community Service Award",
-    description: "Recognition for outstanding community service",
-  },
-  {
-    id: 9,
-    category: "events",
-    title: "Legal Awareness Camp",
-    description: "Legal literacy session at village panchayat",
-  },
-];
-
-// Placeholder colors for gallery items (since we can't generate 9 images)
-const placeholderColors = [
-  "bg-primary/20",
-  "bg-secondary/20",
-  "bg-primary/15",
-  "bg-secondary/15",
-  "bg-primary/25",
-  "bg-secondary/25",
-  "bg-primary/10",
-  "bg-secondary/10",
-  "bg-primary/30",
+  { id: "community", label: "Community" },
 ];
 
 const Gallery = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [galleryItems, setGalleryItems] = useState<BilingualGalleryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const galleryCategories = getGalleryCategories();
+
+  useEffect(() => {
+    const loadGalleryItems = async () => {
+      try {
+        const items = await getBilingualGalleryItems();
+        setGalleryItems(items);
+      } catch (error) {
+        console.error('Error loading gallery items:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadGalleryItems();
+  }, []);
 
   const filteredItems = selectedCategory === "all"
     ? galleryItems
@@ -109,18 +59,26 @@ const Gallery = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="section-padding bg-muted/30 pt-32">
-        <div className="container-narrow mx-auto">
+      <section className="relative section-padding bg-gradient-gallery pt-32 overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-16 left-16 w-64 h-64 bg-gradient-radial-secondary rounded-full blur-3xl opacity-75"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 bg-gradient-radial-primary rounded-full blur-3xl opacity-65"></div>
+        <div className="absolute top-1/3 right-1/4 w-48 h-48 bg-gradient-radial-accent rounded-full blur-2xl opacity-55"></div>
+        
+        {/* Additional geometric shapes */}
+        <div className="absolute top-40 right-1/2 w-20 h-20 border border-secondary/30 rounded-full"></div>
+        <div className="absolute bottom-32 left-1/4 w-12 h-12 bg-primary/15 rounded-full"></div>
+        
+        <div className="container-narrow mx-auto relative z-10">
           <div className="max-w-3xl">
             <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
-              Our Journey
+              Moments of Impact
             </span>
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              Photo Gallery
+              Gallery
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              A visual journey through our programs, events, and the communities 
-              we serve. Each image tells a story of positive change.
+              Explore our journey through images showcasing the positive impact of our programs and the communities we serve.
             </p>
           </div>
         </div>
@@ -130,69 +88,66 @@ const Gallery = () => {
       <section className="section-padding">
         <div className="container-narrow mx-auto">
           {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {galleryCategories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={cn(
-                  "px-4 py-2 rounded-full text-sm font-medium transition-all",
-                  selectedCategory === category.id
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                )}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
+          {galleryItems.length > 0 && (
+            <div className="flex flex-wrap justify-center gap-2 mb-12">
+              {galleryCategories.map((category) => (
+                <button
+                  key={category.id}
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={cn(
+                    "px-6 py-2 rounded-full text-sm font-medium transition-all duration-200",
+                    selectedCategory === category.id
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                  )}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Gallery Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-            {filteredItems.map((item, index) => (
-              <div
-                key={item.id}
-                onClick={() => openLightbox(index)}
-                className={cn(
-                  "group relative aspect-square rounded-xl overflow-hidden cursor-pointer transition-all hover:shadow-hover",
-                  placeholderColors[item.id - 1]
-                )}
-              >
-                {/* Placeholder content */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
-                  {item.category === "awards" ? (
-                    <Award className="w-12 h-12 text-foreground/20 mb-2" />
-                  ) : (
-                    <div className="w-16 h-16 rounded-full bg-foreground/10 mb-2" />
-                  )}
-                  <span className="text-xs text-foreground/40 text-center">
-                    {item.title}
-                  </span>
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            </div>
+          ) : galleryItems.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredItems.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="group cursor-pointer overflow-hidden rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300"
+                  onClick={() => openLightbox(index)}
+                >
+                  <div className="aspect-square overflow-hidden">
+                    <img
+                      src={item.imageUrl}
+                      alt={getBilingualText(item.title, 'en')}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-foreground mb-2 line-clamp-1">
+                      {getBilingualText(item.title, 'en')}
+                    </h3>
+                    <p className="text-sm text-muted-foreground line-clamp-2">
+                      {getBilingualText(item.description, 'en')}
+                    </p>
+                  </div>
                 </div>
-
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-foreground/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4">
-                  <h4 className="text-primary-foreground font-semibold text-center mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-primary-foreground/70 text-xs text-center">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {filteredItems.length === 0 && (
+              ))}
+            </div>
+          ) : (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">No images found in this category.</p>
+              <p className="text-muted-foreground mb-4">No images available at the moment.</p>
             </div>
           )}
         </div>
       </section>
 
       {/* Lightbox */}
-      {lightboxOpen && (
+      {lightboxOpen && filteredItems.length > 0 && (
         <div className="fixed inset-0 z-50 bg-foreground/95 flex items-center justify-center">
           {/* Close Button */}
           <button
@@ -203,33 +158,37 @@ const Gallery = () => {
           </button>
 
           {/* Navigation */}
-          <button
-            onClick={goToPrevious}
-            className="absolute left-4 p-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-          >
-            <ChevronLeft className="w-10 h-10" />
-          </button>
-          <button
-            onClick={goToNext}
-            className="absolute right-4 p-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-          >
-            <ChevronRight className="w-10 h-10" />
-          </button>
+          {filteredItems.length > 1 && (
+            <>
+              <button
+                onClick={goToPrevious}
+                className="absolute left-4 p-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+              >
+                <ChevronLeft className="w-10 h-10" />
+              </button>
+              <button
+                onClick={goToNext}
+                className="absolute right-4 p-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+              >
+                <ChevronRight className="w-10 h-10" />
+              </button>
+            </>
+          )}
 
           {/* Content */}
           <div className="max-w-4xl w-full mx-4">
-            <div 
-              className={cn(
-                "aspect-video rounded-xl flex items-center justify-center",
-                placeholderColors[filteredItems[currentIndex].id - 1]
-              )}
-            >
-              <div className="text-center p-8">
+            <div className="bg-card rounded-xl overflow-hidden">
+              <img
+                src={filteredItems[currentIndex].imageUrl}
+                alt={getBilingualText(filteredItems[currentIndex].title, 'en')}
+                className="w-full max-h-[70vh] object-contain"
+              />
+              <div className="p-6">
                 <h3 className="text-2xl font-serif font-semibold text-foreground mb-2">
-                  {filteredItems[currentIndex].title}
+                  {getBilingualText(filteredItems[currentIndex].title, 'en')}
                 </h3>
                 <p className="text-muted-foreground">
-                  {filteredItems[currentIndex].description}
+                  {getBilingualText(filteredItems[currentIndex].description, 'en')}
                 </p>
               </div>
             </div>
@@ -243,16 +202,17 @@ const Gallery = () => {
       )}
 
       {/* Note */}
-      <section className="section-padding pt-0">
-        <div className="container-narrow mx-auto">
-          <div className="bg-muted/50 rounded-xl p-6 text-center border border-border">
-            <p className="text-sm text-muted-foreground">
-              More photos from our recent events and programs are being added regularly. 
-              Follow us on social media for real-time updates.
-            </p>
+      {!loading && galleryItems.length === 0 && (
+        <section className="section-padding pt-0">
+          <div className="container-narrow mx-auto">
+            <div className="bg-muted/50 rounded-xl p-6 text-center border border-border">
+              <p className="text-sm text-muted-foreground">
+                Photos from our programs and events will be added as they become available.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </Layout>
   );
 };

@@ -17,8 +17,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl hover:-translate-y-0.5",
         heroOutline: "border-2 border-primary/30 bg-card text-primary hover:bg-primary hover:text-primary-foreground",
-        saffron: "bg-primary text-primary-foreground hover:opacity-90 shadow-soft hover:shadow-hover",
-        green: "bg-secondary text-secondary-foreground hover:opacity-90 shadow-soft hover:shadow-hover",
+        saffron: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-soft hover:shadow-hover",
+        green: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft hover:shadow-hover",
       },
       size: {
         default: "h-10 px-6 py-2",

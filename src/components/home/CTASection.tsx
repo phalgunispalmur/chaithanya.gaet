@@ -3,6 +3,7 @@ import { ArrowRight, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const CTASection = () => {
+  
   return (
     <section className="section-padding bg-foreground relative overflow-hidden">
       {/* Background Pattern */}
@@ -14,24 +15,22 @@ export const CTASection = () => {
       <div className="container-narrow mx-auto relative z-10">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-primary-foreground mb-6">
-            Partner With Us for{" "}
-            <span className="text-primary">Meaningful Impact</span>
+            Ready to Make a Difference?
           </h2>
           <p className="text-lg text-primary-foreground/70 mb-10 leading-relaxed">
-            Whether you're looking for CSR partnerships, volunteer opportunities, 
-            or want to support our initiatives, we'd love to connect with you.
+            Your support helps us continue our mission of empowering rural communities. Together, we can create lasting change.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <Button asChild variant="hero" size="xl">
               <Link to="/contact">
-                Contact Us
+                Get in Touch
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
             <Button asChild variant="heroOutline" size="xl">
               <Link to="/programs">
-                Explore Programs
+                View All Programs
               </Link>
             </Button>
           </div>
@@ -46,11 +45,11 @@ export const CTASection = () => {
             </a>
             <span className="hidden sm:block">•</span>
             <a 
-              href="mailto:cgaetrust@gmail.com"
+              href="mailto:chaithanya.gaet@gmail.com"
               className="flex items-center gap-2 hover:text-primary transition-colors"
             >
               <Mail className="w-5 h-5" />
-              <span>cgaetrust@gmail.com</span>
+              <span>chaithanya.gaet@gmail.com</span>
             </a>
           </div>
         </div>

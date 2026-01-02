@@ -3,40 +3,41 @@ import { ArrowRight, GraduationCap, Users, Heart, Leaf, Scale } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const programs = [
-  {
-    icon: GraduationCap,
-    title: "Education & Skill Development",
-    description: "Empowering youth with education, vocational training, and scholarships for underprivileged students.",
-    color: "bg-primary/10 text-primary",
-  },
-  {
-    icon: Users,
-    title: "Women Empowerment",
-    description: "Self-help groups, financial literacy, and skill development programs for rural women.",
-    color: "bg-secondary/10 text-secondary",
-  },
-  {
-    icon: Heart,
-    title: "Health Camps",
-    description: "Free medical camps, health awareness drives, and support for healthcare access in villages.",
-    color: "bg-primary/10 text-primary",
-  },
-  {
-    icon: Scale,
-    title: "Child Welfare & Legal Aid",
-    description: "Child rights awareness, legal literacy camps, and protection of vulnerable children.",
-    color: "bg-secondary/10 text-secondary",
-  },
-  {
-    icon: Leaf,
-    title: "Environment & Animal Welfare",
-    description: "Tree plantation drives, environmental awareness, and animal welfare initiatives.",
-    color: "bg-primary/10 text-primary",
-  },
-];
-
 export const ProgramsHighlight = () => {
+
+  const programs = [
+    {
+      icon: GraduationCap,
+      title: "Computer & Skill Training",
+      description: "Providing computer and skill training to rural youth and women for better employment opportunities.",
+      color: "bg-primary/10 text-primary",
+    },
+    {
+      icon: Heart,
+      title: "Health Awareness & Prevention",
+      description: "Promoting health awareness and preventive healthcare through camps and education programs.",
+      color: "bg-secondary/10 text-secondary",
+    },
+    {
+      icon: Users,
+      title: "Women Empowerment",
+      description: "Supporting women empowerment through sewing, vocational training, and self-help groups.",
+      color: "bg-primary/10 text-primary",
+    },
+    {
+      icon: Scale,
+      title: "Child Protection Awareness",
+      description: "Creating awareness about child protection laws, POCSO Act, and child marriage prevention.",
+      color: "bg-secondary/10 text-secondary",
+    },
+    {
+      icon: Leaf,
+      title: "Social Responsibility",
+      description: "Encouraging social responsibility and community participation in development activities.",
+      color: "bg-primary/10 text-primary",
+    },
+  ];
+
   return (
     <section className="section-padding bg-background">
       <div className="container-narrow mx-auto">
@@ -49,8 +50,7 @@ export const ProgramsHighlight = () => {
             Our Key Programs
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            We work across multiple focus areas to bring sustainable development 
-            and positive change to rural communities.
+            We work across multiple focus areas to bring sustainable development and positive change to rural communities.
           </p>
         </div>
 

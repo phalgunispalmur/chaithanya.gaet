@@ -1,108 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
-
 @layer base {
   :root {
-    --background: 40 33% 98%;
-    --foreground: 20 20% 15%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 26%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 20% 15%;
+    --card-foreground: 0 0% 26%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 20% 15%;
+    --popover-foreground: 0 0% 26%;
 
-    --primary: 24 95% 53%;
+    /* Chaithanya Logo Colors as Primary Theme */
+    --primary: 122 39% 49%;        /* Logo Green #4CAF50 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 142 40% 40%;
+    --secondary: 36 100% 50%;      /* Logo Orange #FF9800 */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 40 20% 94%;
-    --muted-foreground: 20 10% 45%;
+    --muted: 122 20% 95%;          /* Light green tint */
+    --muted-foreground: 0 0% 45%;  /* Gray text */
 
-    --accent: 142 35% 35%;
+    --accent: 0 100% 27%;          /* Logo Red #8B0000 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 40 20% 88%;
-    --input: 40 20% 88%;
-    --ring: 24 95% 53%;
+    --border: 122 15% 88%;         /* Light green border */
+    --input: 122 15% 88%;          /* Light green input */
+    --ring: 122 39% 49%;           /* Green focus ring */
 
     --radius: 0.5rem;
 
-    /* Custom NGO theme colors */
-    --saffron: 24 95% 53%;
-    --saffron-light: 30 100% 95%;
-    --saffron-dark: 20 90% 45%;
-    --green: 142 40% 40%;
-    --green-light: 142 40% 95%;
-    --green-dark: 142 45% 30%;
-    --cream: 40 33% 98%;
-    --gold: 45 90% 55%;
+    /* Chaithanya Logo Colors - Direct HSL conversions */
+    --cgae-green: 122 39% 49%;     /* #4CAF50 */
+    --cgae-orange: 36 100% 50%;    /* #FF9800 */
+    --cgae-red: 0 100% 27%;        /* #8B0000 */
+    --cgae-blue: 211 78% 43%;      /* #1565C0 */
+    --cgae-gray: 0 0% 26%;         /* #424242 */
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(24 95% 53% / 0.1) 0%, hsl(142 40% 40% / 0.1) 100%);
-    --gradient-saffron: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(30 90% 60%) 100%);
-    --gradient-green: linear-gradient(135deg, hsl(142 40% 40%) 0%, hsl(142 35% 50%) 100%);
+    /* Light variants */
+    --cgae-green-light: 122 39% 95%;
+    --cgae-orange-light: 36 100% 95%;
+    --cgae-red-light: 0 100% 95%;
+    --cgae-blue-light: 211 78% 95%;
+    --cgae-gray-light: 0 0% 95%;
+
+    /* Dark variants */
+    --cgae-green-dark: 122 39% 35%;
+    --cgae-orange-dark: 36 100% 35%;
+    --cgae-red-dark: 0 100% 20%;
+    --cgae-blue-dark: 211 78% 30%;
+    --cgae-gray-dark: 0 0% 15%;
+
+    /* Gradients using logo colors */
+    --gradient-hero: linear-gradient(135deg, hsl(122 39% 49% / 0.1) 0%, hsl(36 100% 50% / 0.1) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(122 39% 49%) 0%, hsl(122 39% 55%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(36 100% 50%) 0%, hsl(36 100% 55%) 100%);
+    
+    /* New gradient backgrounds for pages - Using only main logo colors (no blue) */
+    --gradient-contact: linear-gradient(135deg, hsl(122 39% 49% / 0.12) 0%, hsl(36 100% 50% / 0.15) 50%, hsl(0 100% 27% / 0.10) 100%);
+    --gradient-gallery: linear-gradient(135deg, hsl(36 100% 50% / 0.14) 0%, hsl(122 39% 49% / 0.16) 100%);
+    --gradient-legal: linear-gradient(135deg, hsl(0 0% 26% / 0.12) 0%, hsl(122 39% 49% / 0.10) 50%, hsl(0 100% 27% / 0.08) 100%);
+    --gradient-news: linear-gradient(135deg, hsl(0 100% 27% / 0.10) 0%, hsl(36 100% 50% / 0.14) 100%);
+    --gradient-404: linear-gradient(135deg, hsl(122 39% 49% / 0.15) 0%, hsl(36 100% 50% / 0.12) 50%, hsl(0 0% 26% / 0.10) 100%);
+    --gradient-about: linear-gradient(135deg, hsl(122 39% 49% / 0.13) 0%, hsl(0 0% 26% / 0.11) 50%, hsl(36 100% 50% / 0.09) 100%);
+    --gradient-programs: linear-gradient(135deg, hsl(36 100% 50% / 0.13) 0%, hsl(0 100% 27% / 0.10) 50%, hsl(122 39% 49% / 0.12) 100%);
+    
+    /* Radial gradients for decorative elements - Using only main logo colors */
+    --gradient-radial-primary: radial-gradient(circle at center, hsl(122 39% 49% / 0.25) 0%, transparent 70%);
+    --gradient-radial-secondary: radial-gradient(circle at center, hsl(36 100% 50% / 0.22) 0%, transparent 70%);
+    --gradient-radial-accent: radial-gradient(circle at center, hsl(0 100% 27% / 0.18) 0%, transparent 70%);
+    --gradient-radial-gray: radial-gradient(circle at center, hsl(0 0% 26% / 0.15) 0%, transparent 70%);
 
     /* Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(20 20% 15% / 0.1);
-    --shadow-card: 0 2px 12px -2px hsl(20 20% 15% / 0.08);
-    --shadow-hover: 0 8px 30px -8px hsl(20 20% 15% / 0.15);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 26% / 0.1);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 26% / 0.08);
+    --shadow-hover: 0 8px 30px -8px hsl(0 0% 26% / 0.15);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 26%;
+    --sidebar-primary: 122 39% 49%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 122 20% 95%;
+    --sidebar-accent-foreground: 0 0% 26%;
+    --sidebar-border: 122 15% 88%;
+    --sidebar-ring: 122 39% 49%;
   }
 
   .dark {
-    --background: 20 15% 10%;
-    --foreground: 40 20% 95%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
 
-    --card: 20 15% 12%;
-    --card-foreground: 40 20% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 20 15% 12%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 24 95% 55%;
+    --primary: 122 39% 55%;        /* Lighter green for dark mode */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 142 40% 45%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 36 100% 60%;      /* Lighter orange for dark mode */
+    --secondary-foreground: 0 0% 8%;
 
-    --muted: 20 15% 18%;
-    --muted-foreground: 40 10% 60%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 142 35% 40%;
+    --accent: 0 100% 35%;          /* Lighter red for dark mode */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 20 15% 20%;
-    --input: 20 15% 20%;
-    --ring: 24 95% 55%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 122 39% 55%;
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 122 39% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 122 39% 55%;
   }
 }
 
@@ -113,12 +140,12 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Poppins', 'Noto Sans Kannada', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
-    @apply font-semibold tracking-tight;
+    font-family: 'Baskerville', 'Libre Baskerville', 'Noto Sans Kannada', 'Times New Roman', serif;
+    @apply font-normal tracking-tight;
   }
 }
 
@@ -131,14 +158,58 @@
     @apply max-w-6xl mx-auto;
   }
 
-  .text-gradient-saffron {
+  .text-gradient-primary {
     @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-saffron);
+    background-image: var(--gradient-primary);
   }
 
-  .text-gradient-green {
+  .text-gradient-secondary {
     @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-green);
+    background-image: var(--gradient-secondary);
+  }
+
+  .bg-gradient-contact {
+    background-image: var(--gradient-contact);
+  }
+
+  .bg-gradient-gallery {
+    background-image: var(--gradient-gallery);
+  }
+
+  .bg-gradient-legal {
+    background-image: var(--gradient-legal);
+  }
+
+  .bg-gradient-news {
+    background-image: var(--gradient-news);
+  }
+
+  .bg-gradient-404 {
+    background-image: var(--gradient-404);
+  }
+
+  .bg-gradient-about {
+    background-image: var(--gradient-about);
+  }
+
+  .bg-gradient-programs {
+    background-image: var(--gradient-programs);
+  }
+
+  .bg-gradient-radial-primary {
+    background-image: var(--gradient-radial-primary);
+  }
+
+  .bg-gradient-radial-secondary {
+    background-image: var(--gradient-radial-secondary);
+  }
+
+  .bg-gradient-radial-accent {
+    background-image: var(--gradient-radial-accent);
+  }
+
+  .bg-gradient-radial-gray {
+    background-image: var(--gradient-radial-gray);
   }
 
   .card-hover {

@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+             firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) &&
+             firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Images folder - public read, admin write
+    match /images/{allPaths=**} {
+      allow read: if true; // Public can read images (for website display)
+      allow write: if isAdmin() && 
+                      request.resource.size < 5 * 1024 * 1024 && // Max 5MB
+                      request.resource.contentType.matches('image/.*'); // Only images
+    }
+    
+    // Documents folder - public read, admin write
+    match /documents/{allPaths=**} {
+      allow read: if true; // Public can read documents (for downloads)
+      allow write: if isAdmin() && 
+                      request.resource.size < 10 * 1024 * 1024 && // Max 10MB
+                      request.resource.contentType == 'application/pdf'; // Only PDFs
+    }
+    
+    // Deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/*
+Storage Rules Explanation:
+
+1. **isAdmin() function**: Checks if the authenticated user is an admin by 
+   querying the Firestore admins collection
+
+2. **Images folder**: 
+   - Public read access (for website display)
+   - Admin write access with restrictions:
+     - Max file size: 5MB
+     - Only image file types allowed
+
+3. **Documents folder**: 
+   - Public read access (for document downloads)
+   - Admin write access with restrictions:
+     - Max file size: 10MB
+     - Only PDF files allowed
+
+4. **File size limits**: Prevents abuse and manages storage costs
+
+5. **Content type validation**: Ensures only appropriate file types are uploaded
+
+6. **Default deny**: All other operations are denied for security
+
+File organization:
+- /images/programs/ - Program images
+- /images/gallery/ - Gallery images  
+- /documents/reports/ - Annual reports and documents
+*/

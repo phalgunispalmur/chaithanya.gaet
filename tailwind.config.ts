@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Source Sans 3'", "sans-serif"],
-        serif: ["'Playfair Display'", "serif"],
+        sans: ["'Poppins'", "'Noto Sans Kannada'", "sans-serif"],
+        serif: ["'Baskerville'", "'Libre Baskerville'", "'Noto Sans Kannada'", "'Times New Roman'", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,18 +51,26 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        saffron: {
-          DEFAULT: "hsl(var(--saffron))",
-          light: "hsl(var(--saffron-light))",
-          dark: "hsl(var(--saffron-dark))",
+        // Chaithanya Logo Colors - Exact hex values from logo
+        cgae: {
+          green: "#4CAF50",      // Logo leaf green
+          orange: "#FF9800",     // Logo border orange  
+          red: "#8B0000",        // Logo lamp base red
+          blue: "#1565C0",       // Logo text blue
+          gray: "#424242",       // Logo text gray
+          // Light variants
+          "green-light": "#E8F5E8",
+          "orange-light": "#FFF3E0", 
+          "red-light": "#FFEBEE",
+          "blue-light": "#E3F2FD",
+          "gray-light": "#F5F5F5",
+          // Dark variants
+          "green-dark": "#2E7D32",
+          "orange-dark": "#E65100",
+          "red-dark": "#4A0000", 
+          "blue-dark": "#0D47A1",
+          "gray-dark": "#212121",
         },
-        green: {
-          DEFAULT: "hsl(var(--green))",
-          light: "hsl(var(--green-light))",
-          dark: "hsl(var(--green-dark))",
-        },
-        cream: "hsl(var(--cream))",
-        gold: "hsl(var(--gold))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
